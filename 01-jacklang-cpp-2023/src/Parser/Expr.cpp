@@ -3,7 +3,24 @@
 namespace JL::Parser {
     std::unique_ptr<AST::Expr> Expr::parse(Token &token)
     {
-        return Num::parse(token);
+        std::vector<std::function<std::unique_ptr<AST::Expr>()>> parsers = {
+            [&]() -> std::unique_ptr<AST::Expr> {
+                return Binop::parse(token);
+            },
+            [&]() -> std::unique_ptr<AST::Expr> {
+                return Num::parse(token);
+            },
+            [&]() -> std::unique_ptr<AST::Expr> {
+                return Var::parse(token);
+            }
+        };
+        for (auto parser : parsers) {
+            try {
+                return parser();
+            } catch (Error::Parse &e) {
+                continue;
+            }
+        }
+        throw Error::Parse("Expected expression");
     }
 };
-
