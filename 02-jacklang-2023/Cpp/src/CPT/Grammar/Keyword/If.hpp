@@ -1,5 +1,5 @@
-#ifndef __CL_GRAMMAR_KEYWORD_IF__
-#define __CL_GRAMMAR_KEYWORD_IF__
+#ifndef __CL_GRAMMAR_KEYWORD_IF_HPP__
+#define __CL_GRAMMAR_KEYWORD_IF_HPP__
 
 #include "CPT/CPTNamespace.hpp"
 #include "CPT/Packrat.hpp"
