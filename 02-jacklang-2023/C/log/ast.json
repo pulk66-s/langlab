@@ -1,0 +1,121 @@
+{
+"AST_PRGM": {
+"lines": [
+{
+"line": {
+"primary_expr": {
+"function_decl": {
+"type": "int",
+"name": "isEven",
+"args": [
+{
+"type": "int",
+"name": "n"
+},
+],
+"lines": [
+{
+"secondary_expr": {
+"condition": {
+"cond": {
+"third_expr": {
+"operation": {
+"operator": "%",
+"left": {
+"third_expr": {
+"variable_call": {
+"name": "n",
+},
+},
+},
+"right": {
+"third_expr": {
+"constant": {
+"type": "int32",
+"value": 2
+},
+},
+},
+},
+},
+},
+"then": [
+{
+"secondary_expr": {
+"ret": {
+"third_expr": {
+"constant": {
+"type": "int32",
+"value": 0
+},
+},
+},
+},
+},
+],
+},
+},
+},
+{
+"secondary_expr": {
+"ret": {
+"third_expr": {
+"constant": {
+"type": "int32",
+"value": 1
+},
+},
+},
+},
+},
+],
+},
+},
+},
+},
+{
+"line": {
+"primary_expr": {
+"function_decl": {
+"type": "int",
+"name": "test",
+"args": [
+],
+"lines": [
+{
+"secondary_expr": {
+"function_call": {
+"name": "isEven",
+"args": [
+{
+"third_expr": {
+"constant": {
+"type": "int32",
+"value": 1
+},
+},
+},
+],
+},
+},
+},
+{
+"secondary_expr": {
+"ret": {
+"third_expr": {
+"constant": {
+"type": "int32",
+"value": 0
+},
+},
+},
+},
+},
+],
+},
+},
+},
+},
+]
+}
+}

@@ -1,0 +1,140 @@
+{"Program": [
+{
+"function_decl": {
+"type": "int",
+"name": "isEven",
+"args": [
+{
+"type": "int",
+"name": "n"
+}
+],
+"lines": [
+{
+"Expr": [
+{
+"Expr": [
+{
+"if_stmt": {
+"keyword": "if",
+"condition": {
+"Operation": {
+"Operand": "%",
+"Left": {
+"String": "n",
+},
+"Right": {
+"Number": 2,
+}
+},
+},
+"body": {
+"Expr": [
+{
+"Expr": [
+{
+"Expr": [
+{
+"Return": {
+"Keyword": "return",
+"Expr": {
+"Number": 0,
+}
+},
+},
+{
+"char": ";",
+},
+],
+},
+],
+},
+],
+},
+}
+},
+],
+},
+{
+"Expr": [
+{
+"Expr": [
+{
+"Return": {
+"Keyword": "return",
+"Expr": {
+"Number": 1,
+}
+},
+},
+{
+"char": ";",
+},
+],
+},
+],
+},
+],
+}
+],
+}
+},
+{
+"function_decl": {
+"type": "int",
+"name": "test",
+"args": [
+],
+"lines": [
+{
+"Expr": [
+{
+"Expr": [
+{
+"Expr": [
+{
+"function_call": {
+"name": "isEven",
+"args": [
+{
+"Expr": [
+{
+"Number": 1,
+},
+],
+},
+]
+}
+},
+{
+"char": ";",
+},
+],
+},
+],
+},
+{
+"Expr": [
+{
+"Expr": [
+{
+"Return": {
+"Keyword": "return",
+"Expr": {
+"Number": 0,
+}
+},
+},
+{
+"char": ";",
+},
+],
+},
+],
+},
+],
+}
+],
+}
+},
+]},
