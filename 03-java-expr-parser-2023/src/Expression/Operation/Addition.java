@@ -2,27 +2,20 @@ package Expression.Operation;
 
 import Context.Environnement;
 import Context.StatusCode;
+import Exception.SyntaxError;
 import Expression.OperationExpression;
 
 public class Addition extends OperationExpression {
-    private int left, right;
-    private char operator;
-
     public Addition() {
+        this.operator = '+';
     }
 
-    public StatusCode evaluate(Environnement env) {
-        int opIndex = env.findChar('+');
-
-        if (opIndex < 0) {
-            return StatusCode.FAILURE;
-        }
-        this.left = env.findNumber(opIndex, false);
-        this.right = env.findNumber(opIndex, true);
-        return StatusCode.SUCCESS;
+    public StatusCode parse(Environnement env) throws SyntaxError {
+        return super.parse(env);
     }
 
-    public String toString() {
-        return "Addition (" + this.left + "+" + this.right + ")";
+    @Override
+    public Double evaluate() {
+        return this.left.evaluate() + this.right.evaluate();
     }
 }
