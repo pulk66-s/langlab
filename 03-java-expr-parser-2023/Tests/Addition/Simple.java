@@ -39,13 +39,7 @@ public class Simple implements TestSuite {
             Double expected = 45.0;
             Optional<ArithmeticExpression> res = this.factory.parse(expr);
             
-            if (!res.isPresent()) {
-                return false;
-            }
-            if (!res.get().evaluate().get().equals(expected)) {
-                return false;
-            }
-            return true;
+            return res.isPresent() && res.get().evaluate().get().equals(expected);
         } catch (Exception e) {
             System.out.println(e.getMessage());
             return false;
