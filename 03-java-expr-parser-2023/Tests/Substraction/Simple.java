@@ -38,9 +38,10 @@ public class Simple implements TestSuite {
         try {
             String expr = "42 - 3";
             Double expected = 39.0;
-            Double res = this.factory.parse(expr).get().evaluate().get();
+            Optional<ArithmeticExpression> res = this.factory.parse(expr);
+            Double resEval = res.get().evaluate().get();
             
-            return res.equals(expected);
+            return resEval.equals(expected);
         } catch (Exception e) {
             System.out.println(e.getMessage());
             return false;
@@ -50,10 +51,11 @@ public class Simple implements TestSuite {
     private boolean multipleOperators(Void v) {
         try {
             String expr = "42 - 3 - 5";
-            Double expected = 44.0;
-            Double res = this.factory.parse(expr).get().evaluate().get();
+            Double expected = 34.0;
+            Optional<ArithmeticExpression> res = this.factory.parse(expr);
+            Double resEval = res.get().evaluate().get();
             
-            return res.equals(expected);
+            return resEval.equals(expected);
         } catch (Exception e) {
             System.out.println(e.getMessage());
             return false;
@@ -63,7 +65,7 @@ public class Simple implements TestSuite {
     private boolean withVariables(Void v) {
         try {
             String expr = "x - 3 - 42";
-            String expected = "(x - 45.0)";
+            String expected = "(-45 + x)";
             Optional<ArithmeticExpression> res = this.factory.parse(expr);
 
             if (!res.isPresent()) {
