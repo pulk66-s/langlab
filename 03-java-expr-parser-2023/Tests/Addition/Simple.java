@@ -24,8 +24,8 @@ public class Simple implements TestSuite {
         Integer failed = 0;
         ArrayList<String> failedTests = new ArrayList<String>();
 
-        for (String test : tests.keySet()) {
-            if (tests.get(test).apply(null)) {
+        for (String test : this.tests.keySet()) {
+            if (this.tests.get(test).apply(null)) {
                 passed++;
             } else {
                 failed++;
@@ -71,7 +71,7 @@ public class Simple implements TestSuite {
             }
 
             Optional<ArithmeticExpression> simplified = res.get().simplify();
-            String expectedString = "45.0 + x";
+            String expectedString = "(45.0 + x)";
 
             if (!simplified.isPresent()) {
                 return false;

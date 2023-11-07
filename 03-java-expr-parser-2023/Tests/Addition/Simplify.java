@@ -14,6 +14,7 @@ public class Simplify implements TestSuite {
     ArithmeticExpressionFactory factory = new ArithmeticExpressionFactory();
     private HashMap<String, Function<Void, Boolean>> tests = new HashMap<String, Function<Void, Boolean>>() {{
         put("basic", Simplify.this::test);
+        put("multiple variables", Simplify.this::multipleVariables);
     }};
 
     public TestResult run() {
@@ -50,6 +51,30 @@ public class Simplify implements TestSuite {
             String stringRepresentation = simplified.get().toString();
 
             return stringRepresentation.equals("(x * 2.0)");
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+            return false;
+        }
+    }
+
+    private boolean multipleVariables(Void v) {
+        try {
+            String expr = "x + x + x + x + x";
+            Optional<ArithmeticExpression> parsed = this.factory.parse(expr);
+
+            if (!parsed.isPresent()) {
+                return false;
+            }
+            
+            Optional<ArithmeticExpression> simplified = parsed.get().simplify();
+
+            if (!simplified.isPresent()) {
+                return false;
+            }
+
+            String stringRepresentation = simplified.get().toString();
+
+            return stringRepresentation.equals("(x * 5.0)");
         } catch (Exception e) {
             System.out.println(e.getMessage());
             return false;
