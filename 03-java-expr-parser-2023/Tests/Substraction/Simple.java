@@ -65,8 +65,8 @@ public class Simple implements TestSuite {
     private boolean withVariables(Void v) {
         try {
             String expr = "x - 3 - 42";
-            String expected = "(-45 + x)";
-            Optional<ArithmeticExpression> res = this.factory.parse(expr);
+            String expected = "(-45.0 + x)";
+            Optional<ArithmeticExpression> res = this.factory.parse(expr).get().simplify();
 
             if (!res.isPresent()) {
                 return false;
