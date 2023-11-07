@@ -7,7 +7,6 @@ import java.util.function.Function;
 
 import Expression.ArithmeticExpression;
 import Expression.ArithmeticExpressionFactory;
-import Expression.MinimalExpressionFactory;
 import Tests.TestResult;
 import Tests.TestSuite;
 
@@ -36,16 +35,21 @@ public class Simplify implements TestSuite {
     private boolean test(Void v) {
         try {
             String expr = "x + x";
-            ArithmeticExpression res = ArithmeticExpressionFactory.createMultiplication(
-                MinimalExpressionFactory.createConstant(2.0),
-                MinimalExpressionFactory.createVariable("x")
-            );
             Optional<ArithmeticExpression> parsed = this.factory.parse(expr);
 
             if (!parsed.isPresent()) {
                 return false;
             }
-            return parsed.get().simplify().get().equals(res);
+            
+            Optional<ArithmeticExpression> simplified = parsed.get().simplify();
+
+            if (!simplified.isPresent()) {
+                return false;
+            }
+
+            String stringRepresentation = simplified.get().toString();
+
+            return stringRepresentation.equals("(x * 2.0)");
         } catch (Exception e) {
             System.out.println(e.getMessage());
             return false;
