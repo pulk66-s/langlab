@@ -32,5 +32,6 @@ void free_grammar(grammar_t *grammar);
 char **get_all_str_exprs(char *str);
 int is_space(char c);
 void print_grammar_value(grammar_value_t *value);
+void delete_grammar_value(grammar_value_t *value);
 
 #endif

@@ -81,22 +81,17 @@ grammar_t *parse_grammar(const char *grammar_path)
     if (!grammar)
         return NULL;
     memset(grammar, 0, sizeof(grammar_t));
-    grammar->exprs = malloc(sizeof(grammar_t));
-    if (!grammar->exprs) {
-        free(grammar);
-        return NULL;
-    }
-    memset(grammar->exprs, 0, sizeof(grammar_t));
+    grammar->exprs = new_dict();
     grammar_path = grammar_path ? grammar_path : DEFAULT_GRAMMAR_FILE;
     grammar_content = load_file(grammar_path);
     if (!grammar_content) {
-        free(grammar->exprs);
+        delete_dict(grammar->exprs, (free_value_func_t)delete_grammar_value);
         free(grammar);
         return NULL;
     }
     if (!set_grammar_from_string(grammar, grammar_content)) {
         free(grammar_content);
-        free(grammar->exprs);
+        delete_dict(grammar->exprs, (free_value_func_t)delete_grammar_value);
         free(grammar);
         return NULL;
     }
@@ -109,6 +104,6 @@ void free_grammar(grammar_t *grammar)
     if (!grammar)
         return;
     if (grammar->exprs)
-        free(grammar->exprs);
+        delete_dict(grammar->exprs, (free_value_func_t)delete_grammar_value);
     free(grammar);
 }

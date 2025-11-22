@@ -54,3 +54,13 @@ grammar_value_t *parse_value_from_str(char *str)
         return value;
     return NULL;
 }
+
+void delete_grammar_value(grammar_value_t *value)
+{
+    if (!value)
+        return;
+    if (value->type == GRAMMAR_VALUE_TYPE_CALL) {
+        free(value->value.call_name);
+    }
+    free(value);
+}

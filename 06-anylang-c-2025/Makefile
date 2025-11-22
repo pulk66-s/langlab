@@ -1,4 +1,4 @@
-CC		:= clang -g3
+CC		:= clang
 
 SRC		:= src/main.c			\
 		   src/flags.c			\
@@ -11,6 +11,10 @@ SRC		:= src/main.c			\
 
 OBJ		:= $(SRC:.c=.o)
 CFLAGS	:= -Wall -Wextra -Wall -O3 -Iinc
+
+ifeq ($(DEBUG), 1)
+	CFLAGS	+= -g3 
+endif
 
 NAME	:= holyc
 

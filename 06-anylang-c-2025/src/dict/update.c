@@ -7,16 +7,19 @@ dict_t *new_dict()
     return NULL;
 }
 
-void delete_dict(dict_t *dict)
+void delete_dict(dict_t *dict, void (*free_value)(void *))
 {
-    dict_t *current = dict;
-    dict_t *next;
+    dict_t *temp;
 
-    while (current != NULL) {
-        next = current->next;
-        free(current->key);
-        free(current);
-        current = next;
+    if (!dict)
+        return;
+    while (dict != NULL) {
+        temp = dict;
+        dict = dict->next;
+        free(temp->key);
+        if (free_value)
+            free_value(temp->value);
+        free(temp);
     }
 }
 
