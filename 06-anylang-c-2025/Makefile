@@ -1,13 +1,15 @@
 CC		:= clang
 
-SRC		:= src/main.c			\
-		   src/flags.c			\
-		   src/logger.c			\
-		   src/grammar.c		\
-		   src/grammar/toks.c	\
-		   src/grammar/value.c	\
-		   src/grammar/print.c	\
-		   src/dict/update.c	\
+SRC		:= src/main.c				\
+		   src/flags.c				\
+		   src/logger.c				\
+		   src/grammar.c			\
+		   src/grammar/toks.c		\
+		   src/grammar/value.c		\
+		   src/grammar/print.c		\
+		   src/dict/update.c		\
+		   src/linked_list/update.c	\
+		   src/token.c
 
 OBJ		:= $(SRC:.c=.o)
 CFLAGS	:= -Wall -Wextra -Wall -O3 -Iinc

@@ -2,14 +2,14 @@
 #include <stdlib.h>
 #include <string.h>
 
-dict_t *new_dict()
+DICT(void) *new_dict()
 {
     return NULL;
 }
 
-void delete_dict(dict_t *dict, void (*free_value)(void *))
+void delete_dict(DICT(void) *dict, void (*free_value)(void *))
 {
-    dict_t *temp;
+    DICT(void) *temp;
 
     if (!dict)
         return;
@@ -23,9 +23,9 @@ void delete_dict(dict_t *dict, void (*free_value)(void *))
     }
 }
 
-int dict_set(dict_t **dict, const char *key, void *value)
+int dict_set(DICT(void) **dict, const char *key, void *value)
 {
-    dict_t *new_entry = malloc(sizeof(dict_t));
+    DICT(void) *new_entry = malloc(sizeof(DICT(void)));
 
     if (!new_entry)
         return 0;
@@ -36,9 +36,9 @@ int dict_set(dict_t **dict, const char *key, void *value)
     return 1;
 }
 
-void *dict_get(dict_t *dict, const char *key)
+void *dict_get(DICT(void) *dict, const char *key)
 {
-    dict_t *current = dict;
+    DICT(void) *current = dict;
 
     while (current != NULL) {
         if (strcmp(current->key, key) == 0) {

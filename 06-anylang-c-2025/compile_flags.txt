@@ -1,1 +1,3 @@
 -Iinc
+-std=c17
+compile_flags.txt

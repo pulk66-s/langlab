@@ -1,1 +1,6 @@
 *.o
+.clangd
+*.json
+.cache
+holyc
+compile_commands.json
