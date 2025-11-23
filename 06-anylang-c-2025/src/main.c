@@ -1,10 +1,10 @@
 #include "flags.h"
-#include "linked_list.h"
 #include "logger.h"
 #include "grammar.h"
 #include "result.h"
 #include "token.h"
 #include <stdlib.h>
+#include <stdio.h>
 
 static int start_compilation(flags_t flags)
 {
@@ -14,7 +14,8 @@ static int start_compilation(flags_t flags)
 
     if (!grammar)
         return EXIT_FAILURE;
-    for (int i = 0; flags.input_files[i]; i++) {
+    print_grammar(grammar);
+    for (int i = 0; flags.input_files[i] != NULL; i++) {
         logger.dev("Parsing tokens from file: %s", flags.input_files[i]);
         res = parse_tokens_from_file(grammar, flags.input_files[i]);
         if (res.ok) {
@@ -23,6 +24,7 @@ static int start_compilation(flags_t flags)
             logger.error("Failed to parse tokens from file '%s': %s", flags.input_files[i], res.value.err_value);
         }
     }
+    printf("-----\n");
     free_grammar(grammar);
     return EXIT_SUCCESS;
 }

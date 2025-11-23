@@ -12,6 +12,7 @@
 DECL_DICT(void *, void);
 
 typedef void (*free_value_func_t)(void *);
+typedef void (*foreach_dict_func_t)(char *key, void *value);
 
 DICT(void) *new_dict();
 void delete_dict(DICT(void) *dict, free_value_func_t free_value);

@@ -48,3 +48,13 @@ void *dict_get(DICT(void) *dict, const char *key)
     }
     return NULL;
 }
+
+void foreach_dict(DICT(void) *grammar, foreach_dict_func_t func)
+{
+    DICT(void) *current = grammar;
+
+    while (current != NULL) {
+        func(current->key, current->value);
+        current = current->next;
+    }
+}

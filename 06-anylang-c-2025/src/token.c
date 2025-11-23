@@ -42,6 +42,28 @@ static RESULT(token_parse_result) parse_range_grammar_value(grammar_t *grammar, 
     return OK(token_parse_result, tokens);
 }
 
+static RESULT(token_parse_result) parse_one_or_more_grammar_value(grammar_t *grammar, grammar_value_t *inner_expr, const char *input)
+{
+    logger_t logger = get_logger();
+    LINKED_LIST(token_atom_t) *tokens = (LINKED_LIST(token_atom_t) *)create_ll();
+    RESULT(token_parse_result) res;
+    size_t offset = 0;
+
+    while (input[offset] != '\0') {
+        res = parse_tokens_from_value(grammar, inner_expr, &input[offset]);
+        if (!res.ok) {
+            break;
+        }
+        merge_ll((LINKED_LIST(void) **)&tokens, (LINKED_LIST(void) *)res.value.ok_value);
+        offset++;
+    }
+    if (ll_size((LINKED_LIST(void) *)tokens) == 0) {
+        logger.dev("No tokens parsed for one_or_more grammar value.");
+        return ERR(token_parse_result, "No tokens parsed for one_or_more grammar value");
+    }
+    return OK(token_parse_result, tokens);
+}
+
 static RESULT(token_parse_result) parse_tokens_from_value(grammar_t *grammar, grammar_value_t *expr, const char *input)
 {
     logger_t logger = get_logger();
@@ -52,6 +74,8 @@ static RESULT(token_parse_result) parse_tokens_from_value(grammar_t *grammar, gr
             return parse_call_grammar_value(grammar, expr->value.call_name, input);
         case GRAMMAR_VALUE_TYPE_RANGE:
             return parse_range_grammar_value(grammar, expr->value.range, input);
+        case GRAMMAR_VALUE_TYPE_ONE_OR_MORE:
+            return parse_one_or_more_grammar_value(grammar, expr->value.one_or_more, input);
         default:
             logger.error("Unsupported grammar value type %d for token parsing.", expr->type);
             return ERR(token_parse_result, "Unsupported grammar value type for token parsing");
@@ -93,13 +117,13 @@ void print_token_atom(token_atom_t *atom)
         return;
     switch (atom->type) {
         case TOKEN_ATOM_TYPE_STR:
-            logger.dev("Token Atom (String): %s\n", atom->value.str_value);
+            logger.dev("Token Atom (String): %s", atom->value.str_value);
             break;
         case TOKEN_ATOM_TYPE_INT:
-            logger.dev("Token Atom (Integer): %d\n", atom->value.int_value);
+            logger.dev("Token Atom (Integer): %d", atom->value.int_value);
             break;
         default:
-            logger.dev("Token Atom: Unknown type\n");
+            logger.dev("Token Atom: Unknown type");
             break;
     }
 }

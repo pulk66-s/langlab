@@ -1,4 +1,5 @@
 #include "linked_list.h"
+#include <stddef.h>
 #include <stdlib.h>
 
 LINKED_LIST(void) *create_ll()
@@ -64,4 +65,16 @@ void merge_ll(LINKED_LIST(void) **dest, LINKED_LIST(void) *src)
         current = current->next;
     }
     current->next = src;
+}
+
+size_t ll_size(LINKED_LIST(void) *list)
+{
+    size_t count = 0;
+    LINKED_LIST(void) *current = list;
+
+    while (current != NULL) {
+        count++;
+        current = current->next;
+    }
+    return count;
 }

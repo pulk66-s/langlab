@@ -44,7 +44,6 @@ static int add_str_expr_to_grammar(grammar_t *grammar, char *str_expr)
         logger.error("Failed to parse grammar value from string: %s", expr);
         return 0;
     }
-    print_grammar_value(value);
     return dict_set((DICT(void) **)&grammar->exprs, name, value);
 }
 
