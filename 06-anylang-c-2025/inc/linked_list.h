@@ -14,6 +14,7 @@ typedef void (*free_data_func_t)(void *);
 typedef void (*foreach_data_func_t)(void *);
 
 DECL_LL(void *, void);
+DECL_LL(char *, string);
 
 LINKED_LIST(void) *create_ll();
 void append_ll(LINKED_LIST(void) **list, void *data);

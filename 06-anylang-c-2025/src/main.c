@@ -32,9 +32,8 @@ static int start_compilation(flags_t flags)
 int main(int ac, char **av)
 {
     flags_t flags = get_flags(ac, av);
-    logger_t logger;
+    logger_t logger = get_logger();
 
-    logger = get_logger();
     if (!has_input_files(flags)) {
         logger.error("No input files provided.");
         print_help();
