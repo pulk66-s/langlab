@@ -18,4 +18,9 @@
     #define ERR(_name, _value)         \
         (result_##_name##_t){ .ok = 0, .value.err_value = _value }
 
+    #define IS_OK(_result) ((_result).ok)
+    #define IS_ERR(_result) (!(_result).ok)
+    #define UNWRAP(_result) ((_result).value.ok_value)
+    #define UNWRAP_ERR(_result) ((_result).value.err_value)
+
 #endif

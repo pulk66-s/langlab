@@ -1,0 +1,85 @@
+┌─────────────────────────────────────────────────────────────────────┐
+│                   DEBUG TERMINAL QUICK REFERENCE                    │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│  GETTING STARTED                                                    │
+│  ───────────────                                                    │
+│  ./holyc_debug              Start interactive mode                  │
+│  help                       Show all commands                       │
+│  exit                       Quit (or: quit, q, Ctrl+D)              │
+│                                                                     │
+│  AUTO-COMPLETION & SHORTCUTS                                        │
+│  ───────────────────────────                                        │
+│  TAB                        Auto-complete commands/files            │
+│  TAB TAB                    Show all possible completions           │
+│  UP/DOWN arrows             Navigate command history                │
+│  Ctrl+R                     Reverse search history                  │
+│  Ctrl+A                     Move to start of line                   │
+│  Ctrl+E                     Move to end of line                     │
+│  Ctrl+K                     Kill to end of line                     │
+│  Ctrl+U                     Kill to start of line                   │
+│  Ctrl+W                     Delete word backwards                   │
+│  Ctrl+D                     Exit (EOF)                              │
+│                                                                     │
+│  GRAMMAR WORKFLOW                                                   │
+│  ────────────────                                                   │
+│  load_grammar <file>        Load grammar file                       │
+│  list_rules                 See available rules                     │
+│  show_rule <name>           Inspect specific rule                   │
+│  show_grammar               Display entire grammar                  │
+│                                                                     │
+│  PARSING WORKFLOW                                                   │
+│  ────────────────                                                   │
+│  parse_string <str>         Parse a string                          │
+│  parse_file <file>          Parse a file                            │
+│  show_tokens                View all tokens                         │
+│  ast_stats                  Show statistics                         │
+│                                                                     │
+│  DEBUGGING WORKFLOW                                                 │
+│  ──────────────────                                                 │
+│  breakpoint <pos>           Set breakpoint (alias: bp)              │
+│  step                       Step next token (alias: s)              │
+│  continue                   Continue to breakpoint (alias: c)       │
+│  backtrace                  Show context (alias: bt)                │
+│  inspect <index>            Inspect token                           │
+│                                                                     │
+│  TOKEN INSPECTION                                                   │
+│  ────────────────                                                   │
+│  token_at <index>           Show specific token                     │
+│  show_tokens                Show all tokens                         │
+│  clear_tokens               Clear token stream                      │
+│                                                                     │
+│  UTILITIES                                                          │
+│  ─────────                                                          │
+│  history                    Show command history                    │
+│  clear                      Clear screen (alias: cls)               │
+│  load_file <file>           Display file contents                   │
+│  set <option> <value>       Set configuration                       │
+│  reset                      Reset entire session                    │
+│  watch <expr>               Add watch expression                    │
+│                                                                     │
+│  EXAMPLE SESSION                                                    │
+│  ───────────────                                                    │
+│  debug> load_grammar grammar/holyc.grammar                          │
+│  debug> list_rules                                                  │
+│  debug> parse_string 123                                            │
+│  debug> show_tokens                                                 │
+│  debug> breakpoint 1                                                │
+│  debug> step                                                        │
+│  debug> backtrace                                                   │
+│  debug> continue                                                    │
+│  debug> history                                                     │
+│  debug> exit                                                        │
+│                                                                     │
+│  TIPS                                                               │
+│  ────                                                               │
+│  • Press TAB to auto-complete commands and file paths              │
+│  • Use UP/DOWN arrows to navigate command history                  │
+│  • Use aliases: s=step, c=continue, bp=breakpoint, bt=backtrace    │
+│  • Use 'help' anytime to see full command list                     │
+│  • 'reset' clears everything - useful for fresh start              │
+│  • Comments starting with # are ignored in batch mode              │
+│  • Ctrl+R for reverse search in history                            │
+│  • View full docs: cat DEBUG_TERMINAL.md                           │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
